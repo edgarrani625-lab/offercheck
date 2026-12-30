@@ -1,0 +1,19 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OfferCheck</title>
+<body style="font-family:sans-serif;max-width:600px;margin:40px auto;padding:0 16px">
+  <h1>OfferCheck</h1>
+  <textarea id="msg" rows="8" style="width:100%" placeholder="Paste the offer message"></textarea>
+  <button onclick="check()">Check</button>
+  <p id="out"></p>
+  <script>
+    async function check() {
+      const res = await fetch("/analyze", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: document.getElementById("msg").value})
+      });
+      document.getElementById("out").textContent = (await res.json()).result;
+    }
+  </script>
+</body>
